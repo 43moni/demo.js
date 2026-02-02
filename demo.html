@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Northview College Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+  background:#1f3c88;
+  color:white;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{margin:0}
+
+/* HERO IMAGE */
+.hero{
+  background:url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1")
+             center/cover no-repeat;
+  height:250px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-shadow:2px 2px 5px black;
+  font-size:28px;
+  font-weight:bold;
+}
+
+/* FILTERS */
+.filters{
+  background:white;
+  padding:15px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.filters input,.filters select{
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+/* EVENTS */
+#events{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.event{
+  background:white;
+  border-radius:10px;
+  padding:15px;
+  margin-bottom:15px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+.event h3{
+  margin:0;
+  color:#1f3c88;
+}
+.event p{margin:5px 0}
+
+/* BUTTONS */
+.controls{
+  text-align:center;
+  margin-bottom:20px;
+}
+button{
+  padding:8px 16px;
+  margin:5px;
+  border:none;
+  border-radius:5px;
+  background:#1f3c88;
+  color:white;
+  cursor:pointer;
+}
+button:hover{background:#142b63}
+
+/* FOOTER */
+footer{
+  background:#1f3c88;
+  color:white;
+  text-align:center;
+  padding:12px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Northview College</h2>
+  <div>Home | Events | Admissions | Contact</div>
+</header>
+
+<div class="hero">
+  Explore Our Upcoming College Events
+</div>
+
+<div class="filters">
+  <input type="text" id="search" placeholder="Search event">
+  <select id="category">
+    <option value="All">All Categories</option>
+    <option value="Sports">Sports</option>
+    <option value="Workshop">Workshop</option>
+  </select>
+</div>
+
+<div id="events"></div>
+
+<div class="controls">
+  <button onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+</div>
+
+<footer>
+  Contact: info@northviewcollege.edu | © 2026 Northview College
+</footer>
+
+<script>
+const events = [
+ {title:"Football Match", date:"2026-02-04", category:"Sports"},
+ {title:"Tech Workshop", date:"2026-02-05", category:"Workshop"},
+ {title:"Basketball Tournament", date:"2026-02-06", category:"Sports"},
+ {title:"Coding Bootcamp", date:"2026-02-07", category:"Workshop"}
+];
+
+let page = 1;
+const perPage = 2;
+
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+const eventsDiv = document.getElementById("events");
+
+function show(){
+ let searchText = searchInput.value.toLowerCase();
+ let category = categorySelect.value;
+
+ let filtered = events.filter(e =>
+   e.title.toLowerCase().includes(searchText) &&
+   (category === "All" || e.category === category)
+ );
+
+ let totalPages = Math.ceil(filtered.length / perPage);
+ if(page > totalPages) page = totalPages || 1;
+
+ let start = (page - 1) * perPage;
+
+ eventsDiv.innerHTML = filtered
+  .slice(start, start + perPage)
+  .map(e => `
+    <div class="event">
+      <h3>${e.title}</h3>
+      <p>📅 ${e.date}</p>
+      <p>🏷 ${e.category}</p>
+    </div>
+  `).join("");
+}
+
+function next(){ page++; show(); }
+function prev(){ if(page > 1) page--; show(); }
+
+searchInput.addEventListener("input",()=>{page=1;show();});
+categorySelect.addEventListener("change",()=>{page=1;show();});
+
+show();
+</script>
+
+</body>
+</html>
